@@ -1,0 +1,170 @@
+Retail Analytics Copilot
+Batch file: sample_questions_hybrid_eval.jsonl
+Output file: outputs_hybrid.jsonl
+
+Initializing agent...
+✓ Agent initialized
+Loading questions from sample_questions_hybrid_eval.jsonl...
+✓ Loaded 6 questions
+
+Processing questions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   0% -:--:--Question rag_policy_beverages_return_days:
+  According to the product policy, what is the return window (days) forunopened B...
+Processing questions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   0% -:--:--Trace:
+  ROUTE: Classifying query type
+    -> Route: rag
+  RETRIEVE: Searching documents
+    -> Retrieved 5 documents
+  PLAN: Extracting constraints
+    -> Constraints: {'date_ranges': 'None', 'categories': 'Beverages', 
+'kpi_formulas': 'GM = SUM((UnitPrice - CostOfGoods) * Quantity * (1 -  
+Discount))  \n(If cost is missing, approximate with category-level     
+average — document your approach.)', 'entities': 'Beverages, unopened, 
+return window'}
+  SYNTHESIZE: Creating final answer
+    -> Answer: 14
+  FINALIZE: Collecting citations
+    -> Citations: ['catalog::chunk0', 'kpi_definitions::chunk2',       
+'marketing_calendar::chunk1', 'marketing_calendar::chunk2',
+'product_policy::chunk0']
+✓ Answer: 14
+  Confidence: 1.00
+  Citations: catalog::chunk0, kpi_definitions::chunk2,
+marketing_calendar::chunk1...
+
+Question hybrid_top_category_qty_summer_1997:
+  During 'Summer Beverages 1997' as defined in the marketing calendar, 
+which produ...
+Trace:
+  ROUTE: Classifying query type
+    -> Route: rag
+  RETRIEVE: Searching documents
+    -> Retrieved 5 documents
+  PLAN: Extracting constraints
+    -> Constraints: {'date_ranges': '1997-06-01 to 1997-06-30',        
+'categories': 'Beverages, Condiments', 'kpi_formulas': 'Gross Margin = 
+SUM((UnitPrice - CostOfGoods) * Quantity * (1 - Discount))  \nAverage  
+Order Value (AOV) = SUM(UnitPrice * Quantity * (1 - Discount)) /       
+COUNT(DISTINCT OrderID)', 'entities': 'Beverages, Condiments'}
+  SYNTHESIZE: Creating final answer
+    -> Answer: {category:"Beverages", quantity:0}
+  FINALIZE: Collecting citations
+    -> Citations: ['catalog::chunk0', 'kpi_definitions::chunk1',       
+'kpi_definitions::chunk2', 'marketing_calendar::chunk0',
+'marketing_calendar::chunk1']
+✓ Answer: {category:"Beverages", quantity:0}
+  Confidence: 0.30
+  Citations: catalog::chunk0, kpi_definitions::chunk1,
+kpi_definitions::chunk2...
+
+Question hybrid_aov_winter_1997:
+  Using the AOV definition from the KPI docs, what was the Average     
+Order Value dur...
+Processing questions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   0% -:--:--Trace:
+  ROUTE: Classifying query type
+    -> Route: rag
+  RETRIEVE: Searching documents
+    -> Retrieved 5 documents
+  PLAN: Extracting constraints
+    -> Constraints: {'date_ranges': '1997-12-01 to 1997-12-31',        
+'categories': 'Dairy Products, Confections', 'kpi_formulas': 'AOV =    
+SUM(UnitPrice * Quantity * (1 - Discount)) / COUNT(DISTINCT OrderID)', 
+'entities': 'Winter Classics 1997, Dairy Products, Confections'}       
+  SYNTHESIZE: Creating final answer
+    -> Answer: 0.0
+  FINALIZE: Collecting citations
+    -> Citations: ['catalog::chunk0', 'kpi_definitions::chunk0',       
+'kpi_definitions::chunk1', 'marketing_calendar::chunk1',
+'marketing_calendar::chunk2']
+✓ Answer: 0.0
+  Confidence: 0.00
+  Citations: catalog::chunk0, kpi_definitions::chunk0,
+kpi_definitions::chunk1...
+
+Question sql_top3_products_by_revenue_alltime:
+  Top 3 products by total revenue all-time. Revenue uses Order Details:SUM(UnitPr...
+Processing questions ━━━━━━━━━━━━━━━━━━╸━━━━━━━━━━━━━━━━━━  50% 0:00:01Trace:
+  ROUTE: Classifying query type
+    -> Route: sql
+  GENERATE_SQL: Creating SQL query
+    -> SQL: SELECT
+    p.ProductName AS product,
+    SUM(od.UnitPrice * od.Quantity * (1 - od.Discount)) AS re...       
+  EXECUTE: Running SQL query
+    -> Error: no such table: OrderDetails
+  REPAIR: Attempt 1/2
+    -> Repaired SQL: SELECT
+    p.ProductName AS product,
+    SUM(od.UnitPrice * od.Quantity * (1 - od.Discount)) AS re...       
+  EXECUTE: Running SQL query
+    -> Error: no such table: OrderDetails
+  REPAIR: Attempt 2/2
+    -> Repaired SQL: SELECT
+    p.ProductName AS product,
+    SUM(od.UnitPrice * od.Quantity * (1 - od.Discount)) AS re...       
+  EXECUTE: Running SQL query
+    -> Error: no such table: OrderDetails
+  SYNTHESIZE: Creating final answer
+    -> Answer: []
+  FINALIZE: Collecting citations
+    -> Citations: ['OrderDetails', 'Products']
+✓ Answer: []
+  Confidence: 0.00
+  Citations: OrderDetails, Products...
+
+Question hybrid_revenue_beverages_summer_1997:
+  Total revenue from the 'Beverages' category during 'Summer Beverages 
+1997' dates...
+Processing questions ━━━━━━━━━━━━━━━━━━╸━━━━━━━━━━━━━━━━━━  50% 0:00:01Trace:
+  ROUTE: Classifying query type
+    -> Route: sql
+  GENERATE_SQL: Creating SQL query
+    -> SQL: SELECT NULL AS total_revenue;...
+  EXECUTE: Running SQL query
+    -> Success: 1 rows
+  SYNTHESIZE: Creating final answer
+    -> Answer: 0.0
+  FINALIZE: Collecting citations
+    -> Citations: ['None']
+✓ Answer: 0.0
+  Confidence: 0.30
+  Citations: None...
+
+Question hybrid_best_customer_margin_1997:
+  Per the KPI definition of gross margin, who was the top customer by  
+gross margin...
+Processing questions ━━━━━━━━━━━━━━━━━━━━━━━━╸━━━━━━━━━━━━  67% 0:00:01Trace:
+  ROUTE: Classifying query type
+    -> Route: sql
+  GENERATE_SQL: Creating SQL query
+    -> SQL: SELECT
+    customer AS customer,
+    SUM(unit_price - (COALESCE(cost_of_goods, 0.7 * unit_price))) ...  
+  EXECUTE: Running SQL query
+    -> Error: no such table: sales
+  REPAIR: Attempt 1/2
+    -> Repaired SQL: SELECT
+    customer AS customer,
+    SUM(unit_price - (COALESCE(cost_of_goods, 0.7 * unit_price))) ...  
+  EXECUTE: Running SQL query
+    -> Error: no such column: customer
+  REPAIR: Attempt 2/2
+    -> Repaired SQL: SELECT
+    customer AS customer,
+    SUM(unit_price - (COALESCE(cost_of_goods, 0.7 * unit_price))) ...  
+  EXECUTE: Running SQL query
+    -> Error: no such column: customer
+  SYNTHESIZE: Creating final answer
+    -> Answer: {}
+  FINALIZE: Collecting citations
+    -> Citations: ['sales']
+✓ Answer: {}
+  Confidence: 0.00
+  Citations: sales...
+Processing questions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:01
+Writing results to outputs_hybrid.jsonl...
+✓ Results written to outputs_hybrid.jsonl
+
+Summary:
+  Total questions: 6
+  Completed: 6
+  Average confidence: 0.27
