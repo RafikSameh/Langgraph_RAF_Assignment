@@ -229,8 +229,7 @@ pip install -r requirements.txt
 
 # 4. Download database
 mkdir -p data
-curl -L -o data/northwind.sqlite \
-https://raw.githubusercontent.com/jpwhite3/northwind-SQLite3/main/dist/northwind.db
+curl -L -o data/northwind.sqlite https://raw.githubusercontent.com/jpwhite3/northwind-SQLite3/main/dist/northwind.db
 
 # 5. Create document corpus
 # Create 4 files in docs/:
@@ -245,14 +244,11 @@ https://raw.githubusercontent.com/jpwhite3/northwind-SQLite3/main/dist/northwind
 ```
 retail_copilot/
 ├── agent/
-│   ├── __init__.py
 │   ├── graph_hybrid.py          # LangGraph with 8 nodes
 │   ├── dspy_signatures.py       # DSPy modules & signatures
 │   ├── rag/
-│   │   ├── __init__.py
 │   │   └── retrieval.py         # BM25 document retrieval
 │   └── tools/
-│       ├── __init__.py
 │       └── sqlite_tool.py       # SQLite access + schema
 ├── data/
 │   └── northwind.sqlite         # Northwind database
@@ -275,9 +271,7 @@ retail_copilot/
 ### Run the Agent
 
 ```bash
-python run_agent_hybrid.py \
-  --batch sample_questions_hybrid_eval.jsonl \
-  --out outputs_hybrid.jsonl
+python run_agent_hybrid.py --batch sample_questions_hybrid_eval.jsonl --out outputs_hybrid.jsonl
 ```
 
 ### Output Format
@@ -314,17 +308,6 @@ Tests each component individually:
 - Retriever search
 - DSPy configuration
 - Full agent initialization
-
-## 📝 Sample Questions
-
-The eval set includes 6 diverse questions:
-
-1. **RAG Only**: "Return window for unopened Beverages?" → `14` (int)
-2. **Hybrid**: "Top category by quantity in Summer 1997?" → `{category: str, quantity: int}`
-3. **Hybrid KPI**: "Average Order Value in Winter 1997?" → `float`
-4. **SQL Only**: "Top 3 products by revenue all-time?" → `list[{product: str, revenue: float}]`
-5. **Hybrid Revenue**: "Beverages revenue in Summer 1997?" → `float`
-6. **Hybrid Margin**: "Top customer by gross margin in 1997?" → `{customer: str, margin: float}`
 
 ## 🧪 Testing
 
@@ -434,17 +417,6 @@ ollama serve
 find . -type d -name "__pycache__" -exec rm -r {} +
 ```
 
-## 📈 Future Improvements
-
-1. **Semantic Search**: Replace BM25 with embeddings (e.g., sentence-transformers)
-2. **Query Optimization**: Add SQL query plan analysis
-3. **Multi-turn Conversations**: Maintain session state across queries
-4. **Streaming**: Real-time response streaming
-5. **External APIs**: Integrate weather, stock prices, etc.
-6. **Advanced Repair**: Schema validation, query simplification strategies
-7. **Caching**: Cache SQL results for common queries
-8. **Multi-database**: Support PostgreSQL, MySQL
-
 ## 📚 References
 
 - [DSPy Documentation](https://dspy-docs.vercel.app/)
@@ -452,10 +424,6 @@ find . -type d -name "__pycache__" -exec rm -r {} +
 - [Ollama Models](https://ollama.com/library)
 - [Northwind Database](https://github.com/jpwhite3/northwind-SQLite3)
 - [BM25 Algorithm](https://en.wikipedia.org/wiki/Okapi_BM25)
-
-## 📄 License
-
-MIT License - See LICENSE file for details
 
 ## 🤝 Contributing
 
@@ -467,8 +435,8 @@ Contributions welcome! Please:
 
 ## 📧 Contact
 
-For questions or issues, please open a GitHub issue or contact [your-email@example.com]
+For questions or issues, please open a GitHub issue or contact [rafiksameh123@gmail.com]
 
 ---
 
-**Built with ❤️ using DSPy, LangGraph, and Ollama**
+**Built using DSPy, LangGraph, and Ollama**
